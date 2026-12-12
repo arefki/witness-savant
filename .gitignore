@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+examples/*/prompt.txt
+work/
+ENTRY-DRAFT.md

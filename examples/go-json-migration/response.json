@@ -1,0 +1,73 @@
+{
+  "status": 200,
+  "body": {
+    "error": null,
+    "incomplete_details": null,
+    "instructions": null,
+    "max_output_tokens": null,
+    "parallel_tool_calls": true,
+    "previous_response_id": null,
+    "reasoning": {
+      "context": null,
+      "effort": "low",
+      "mode": null,
+      "summary": null
+    },
+    "store": true,
+    "text": {
+      "format": {
+        "type": "text"
+      },
+      "verbosity": null
+    },
+    "tool_choice": "auto",
+    "tools": [],
+    "top_p": null,
+    "truncation": "disabled",
+    "user": null,
+    "metadata": {},
+    "id": "resp_01a26b515f4673ad8cd353537be2d229",
+    "object": "response",
+    "created_at": 1797096982,
+    "completed_at": 1797096982,
+    "status": "completed",
+    "model": "subq-savant-1.4",
+    "output": [
+      {
+        "id": "rs_01a26b51c56b77c694fd4cc05a6b55bd",
+        "type": "reasoning",
+        "status": "completed",
+        "summary": []
+      },
+      {
+        "id": "msg_01a26b515f597d66abc61257742f7aa7",
+        "type": "message",
+        "status": "completed",
+        "content": [
+          {
+            "type": "output_text",
+            "annotations": [],
+            "logprobs": [],
+            "text": "{\"summary\":\"Atlas of six cross-file v1-to-v2 hazards: case-fold delimiter drift, invalid-UTF8 duplicate collisions, nil composite marshaling, byte-array wire format, recursive `string` tags, and merge semantics. Each is backed by implementation or option code plus differential tests.\",\"findings\":[{\"title\":\"Case-insensitive matching ignores delimiters in v2\",\"claim\":\"With case-insensitive matching, v2 folds away underscores and dashes so \\\"fizz_buzz\\\" can match \\\"fizzBuzz\\\"; v1 uses EqualFold. Set MatchCaseSensitiveDelimiter to restore v1 matching.\",\"why_it_matters\":\"Snake_case or kebab-case input can silently populate a different struct field than v1, or turn an unknown field into a known one.\",\"why_long_context\":\"The folding implementation in fields.go consults MatchCaseSensitiveDelimiter, while the v1-vs-v2 differential test explicitly marks \\\"fizz_buzz\\\" as v2-only; the behavior is not visible from the tag parser alone.\",\"confidence\":0.9,\"evidence\":[{\"path\":\"encoding/json/v2/fields.go\",\"line\":376,\"quote\":\"if !flags.Get(jsonflags.MatchCaseSensitiveDelimiter) || strings.EqualFold(string(name), f.name) {\"},{\"path\":\"encoding/json/v2_diff_test.go\",\"line\":89,\"quote\":\"\\\"fizz_buzz\\\": onlyV2, // case-insensitivity in v2 ignores dashes and underscores\"}]},{\"title\":\"AllowInvalidUTF8 does not prevent duplicate-name errors\",\"claim\":\"Distinct invalid byte strings can both mangle to U+FFFD. Under v2's default duplicate-name rejection, the second one errors even with AllowInvalidUTF8; v1 accepts both. Also set AllowDuplicateNames to preserve v1.\",\"why_it_matters\":\"A map keyed by raw bytes may fail to marshal or unmarshal after enabling only the UTF-8 compatibility option.\",\"why_long_context\":\"state_test shows the namespace treats mangled bytes as equal names, while arshal_test asserts the resulting duplicate-name error for a map with two invalid keys.\",\"confidence\":0.88,\"evidence\":[{\"path\":\"encoding/json/jsontext/state_test.go\",\"line\":331,\"quote\":\"insert{`\\\"` + \\\"\\\\xff\\\" + `\\\"`, false}, // mangles as Unicode replacement character\"},{\"path\":\"encoding/json/v2/arshal_test.go\",\"line\":962,\"quote\":\"wantErr: newDuplicateNameError(\\\"\\\", []byte(`\\\"\ufffd\\\"`), len64(`{\\\"\ufffd\\\":\\\"\\\",`)),\"}]},{\"title\":\"Nil maps and slices change from null to empty composites\",\"claim\":\"v2 marshals nil maps and slices as {} or [], whereas v1 emits null. Without FormatNilMapAsNull or FormatNilSliceAsNull, round trips lose the null-vs-empty distinction.\",\"why_it_matters\":\"Consumers that treat null as absent may now see an empty object or array and process it as present.\",\"why_long_context\":\"The migration option docs state the default change, and the v1-v2 differential test gives the exact before and after JSON for nil and empty composites.\",\"confidence\":0.92,\"evidence\":[{\"path\":\"encoding/json/v2_options.go\",\"line\":54,\"quote\":\"//     In contrast, v2 marshals a nil Go slice or Go map as\"},{\"path\":\"encoding/json/v2_diff_test.go\",\"line\":499,\"quote\":\"\\\"v2\\\": `[{\\\"B\\\":\\\"\\\",\\\"S\\\":[],\\\"M\\\":{}},{\\\"B\\\":\\\"\\\",\\\"S\\\":[],\\\"M\\\":{}}]`, // v2 emits nil slices and maps as empty JSON objects and arrays\"}]},{\"title\":\"Byte arrays switch from numeric arrays to base64 strings\",\"claim\":\"A Go [N]byte marshals as a JSON array of numbers in v1, but as a base64 JSON string in v2. Use FormatByteArrayAsArray or the field tag format:array to preserve the v1 wire format.\",\"why_it_matters\":\"Wire-format changes break peers and stored data even though the Go type is unchanged.\",\"why_long_context\":\"The option documentation describes the default change, and the differential test pins the exact v1 and v2 encodings for the same [4]byte value.\",\"confidence\":0.9,\"evidence\":[{\"path\":\"encoding/json/v2_options.go\",\"line\":68,\"quote\":\"//     In contrast, in v2 a Go byte array is represented as a Base64-encoded JSON string.\"},{\"path\":\"encoding/json/v2_diff_test.go\",\"line\":571,\"quote\":\"\\\"v2\\\": `\\\"AQIDBA==\\\"`,\"}]},{\"title\":\"The string tag is shallow in v1 but recursive for numbers in v2\",\"claim\":\"v1's `string` tag quotes only top-level bools, strings, and numbers; v2 applies it recursively to numbers inside maps, slices, structs, and interfaces. Nested numeric fields therefore change between quoted and unquoted.\",\"why_it_matters\":\"Mixed schemas can pass v1 and fail v2, or vice versa, because nested numbers are expected in a different JSON form.\",\"why_long_context\":\"The option docs summarize the semantic change, while the differential test constructs the same struct and shows v2 quoting nested numeric fields that v1 leaves bare.\",\"confidence\":0.9,\"evidence\":[{\"path\":\"encoding/json/v2_options.go\",\"line\":50,\"quote\":\"//     It does recursively take effect on Go numbers within a composite Go type.\"},{\"path\":\"encoding/json/v2_diff_test.go\",\"line\":354,\"quote\":\"`\\\"Struct\\\":{\\\"Field\\\":` + quoteOnlyV2(\\\"1\\\") + `},`, // in v2, numbers are recursively stringified\"}]},{\"title\":\"Merge semantics invert for maps, slices, and arrays\",\"claim\":\"When decoding into prepopulated values, v2 merges JSON objects into existing map values but replaces slices and arrays. v1 did the opposite: it merged slice and array elements and replaced map values.\",\"why_it_matters\":\"Reusing destination values across requests can retain stale map fields in v2 but lose slice fields that v1 preserved.\",\"why_long_context\":\"The migration option documentation outlines the general replace-vs-merge rule, and the v2 test explicitly notes that existing map entries were not merged into under v1.\",\"confidence\":0.85,\"evidence\":[{\"path\":\"encoding/json/v2_options.go\",\"line\":109,\"quote\":\"//   - In v1, when unmarshaling a JSON value into a non-zero Go value,\"},{\"path\":\"encoding/json/v2/arshal_test.go\",\"line\":5693,\"quote\":\"where existing map entries were not merged into.\"}]}]}"
+          }
+        ],
+        "phase": "final_answer",
+        "role": "assistant"
+      }
+    ],
+    "conversation": {
+      "id": "conv_01a26b515f417f63919c328590186c65"
+    },
+    "usage": {
+      "input_tokens": 685434,
+      "input_tokens_details": {
+        "cached_tokens": 0
+      },
+      "output_tokens": 10241,
+      "output_tokens_details": {
+        "reasoning_tokens": 8817
+      },
+      "total_tokens": 695675
+    }
+  }
+}
