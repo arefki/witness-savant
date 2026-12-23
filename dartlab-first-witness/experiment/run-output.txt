@@ -1,0 +1,35 @@
+n=3 engine={'status': 'COUNTEREXAMPLE', 'red_edges': [[0, 2]], 'colourings_examined': 2, 'formal_kernel_verified': False}
+  witnesses full=6 half=3 examined=2/4
+  first mask=2 metrics={"red_count": 1, "red_components": 2, "red_largest_fraction": 0.6666666666666666, "blue_components": 1, "red_degree_min": 0, "red_degree_max": 1, "push_sum_max_error": {"5": 0.6666666666666667, "10": 0.6666666666666667, "20": 0.6666666666666667}}
+    red_count: pop mean=1.333 range=[1,2] first_pct_le=0.667
+    red_components: pop mean=1.667 range=[1,2] first_pct_le=1.000
+    red_largest_fraction: pop mean=0.778 range=[0.6666666666666666,1.0] first_pct_le=0.667
+    blue_components: pop mean=1.333 range=[1,2] first_pct_le=0.667
+    red_degree_min: pop mean=0.333 range=[0,1] first_pct_le=0.667
+    red_degree_max: pop mean=1.333 range=[1,2] first_pct_le=0.667
+  extensions: {'first': 3, 'population_mean': 3, 'population_min': 3, 'population_max': 3, 'first_percentile_le': 1.0}
+n=4 engine={'status': 'COUNTEREXAMPLE', 'red_edges': [[0, 3], [1, 2]], 'colourings_examined': 7, 'formal_kernel_verified': False}
+  witnesses full=18 half=9 examined=7/32
+  first mask=12 metrics={"red_count": 2, "red_components": 2, "red_largest_fraction": 0.5, "blue_components": 1, "red_degree_min": 1, "red_degree_max": 1, "push_sum_max_error": {"5": 1.0, "10": 1.0, "20": 1.0}}
+    red_count: pop mean=2.889 range=[2,4] first_pct_le=0.222
+    red_components: pop mean=1.222 range=[1,2] first_pct_le=1.000
+    red_largest_fraction: pop mean=0.889 range=[0.5,1.0] first_pct_le=0.222
+    blue_components: pop mean=1.111 range=[1,2] first_pct_le=0.889
+    red_degree_min: pop mean=1.111 range=[1,2] first_pct_le=0.889
+    red_degree_max: pop mean=1.778 range=[1,2] first_pct_le=0.222
+  extensions: {'first': 0, 'population_mean': 0.6666666666666666, 'population_min': 0, 'population_max': 1, 'first_percentile_le': 0.3333333333333333}
+  deletions: {'induced_masks': [1, 2, 2, 4], 'all_witnesses': True, 'any_equals_first_witness_of_n_minus_1': True, 'first_witness_mask_n_minus_1': 2}
+n=5 engine={'status': 'COUNTEREXAMPLE', 'red_edges': [[0, 3], [0, 4], [1, 2], [1, 4], [2, 3]], 'colourings_examined': 111, 'formal_kernel_verified': False}
+  witnesses full=12 half=6 examined=111/512
+  first mask=220 metrics={"red_count": 5, "red_components": 1, "red_largest_fraction": 1.0, "blue_components": 1, "red_degree_min": 2, "red_degree_max": 2, "push_sum_max_error": {"5": 0.10699588477366362, "10": 0.00487730528882846, "20": 1.0158930388470822e-05}}
+    red_count: pop mean=5.000 range=[5,5] first_pct_le=1.000
+    red_components: pop mean=1.000 range=[1,1] first_pct_le=1.000
+    red_largest_fraction: pop mean=1.000 range=[1.0,1.0] first_pct_le=1.000
+    blue_components: pop mean=1.000 range=[1,1] first_pct_le=1.000
+    red_degree_min: pop mean=2.000 range=[2,2] first_pct_le=1.000
+    red_degree_max: pop mean=2.000 range=[2,2] first_pct_le=1.000
+  extensions: {'first': 0, 'population_mean': 0, 'population_min': 0, 'population_max': 0, 'first_percentile_le': 1.0}
+  deletions: {'induced_masks': [13, 14, 22, 28, 44], 'all_witnesses': True, 'any_equals_first_witness_of_n_minus_1': False, 'first_witness_mask_n_minus_1': 12}
+n=6 engine={'status': 'EXHAUSTED', 'red_edges': [], 'colourings_examined': 16384, 'formal_kernel_verified': False}
+  witnesses full=0 half=0 examined=16384/16384
+wrote /home/hatch/workspace/poidh-dartlab/experiment/results.json
